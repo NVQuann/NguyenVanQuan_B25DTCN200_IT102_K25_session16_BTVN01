@@ -1,32 +1,27 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-
 int main() {
-    char str[] = "hello world, o";
+    char str[] = "hello world";
     char ch;
-    int i, j = 0;
-    printf("Chuoi ban dau: %s\n", str);
-    printf("Nhap ky tu muon xoa: ");
-    scanf("%c", &ch);
-    for (i = 0; i < strlen(str); i++) {
-        if (isalpha(str[i]) && str[i] != ch && str[i] != ch + 32 && str[i] != ch - 32) {
-            str[j++] = str[i];
-        } else if (isspace(str[i])) { 
-            str[j++] = str[i];
+    int length = strlen(str);
+    char result[100];
+    int index = 0;
+    int i;
+    printf("Chuoi vua khai bao: %s\n", str);
+    printf("Nhap vao mot ky tu can xoa: ");
+    scanf(" %c", &ch);
+
+    for (i = 0; i < length; i++) {
+        if (str[i] != ch) {
+            result[index++] = str[i];
         }
     }
-    str[j] = '\0'; 
+    result[index] = '\0';
+  
+    printf("Chuoi sau khi xoa ky tu '%c': %s\n", ch, result);
 
-    i = 0;
-    while(str[i]!='\0'){
-		if(i==0||(str[i-1] == ' '&&str[i]!=' ')){
-			str[i] = toupper(str[i]); 
-		}
-		i++; 
-	}  
-
-    printf("Chuoi sau khi xoa ky tu '%c': %s\n", ch, str);
     return 0;
 }
+
 
